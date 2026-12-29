@@ -1,5 +1,5 @@
 from django import forms
-from .models import Peminjaman
+from .models import Peminjaman, TiketMasalah
 
 class PeminjamanForm(forms.ModelForm):
     class Meta:
@@ -11,3 +11,8 @@ class PeminjamanForm(forms.ModelForm):
         if jumlah < 1:
             raise forms.ValidationError("Jumlah pinjam minimal 1 unit.")
         return jumlah
+
+class TiketMasalahForm(forms.ModelForm):
+    class Meta:
+        model = TiketMasalah
+        fields = ["barang", "prioritas", "deskripsi"]
