@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}AsetOps{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'inventaris/style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="{% url 'daftar_barang' %}">Daftar Barang</a>
+        <a href="{% url 'ajukan_pinjam' %}">Ajukan Pinjam</a>
+        <a href="{% url 'daftar_tiket' %}">Tiket Masalah</a>
+        <a href="{% url 'ekspor_barang_csv' %}">Unduh CSV</a>
+        <a href="/admin/">Panel Admin</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

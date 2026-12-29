@@ -1,0 +1,22 @@
+{% extends "inventaris/base.html" %}
+{% block title %}Daftar Barang - AsetOps{% endblock %}
+{% block content %}
+<h1>Daftar Aset Kantor</h1>
+<form method="get">
+    <input type="text" name="q" value="{{ kata_kunci }}" placeholder="Cari nama barang...">
+    <select name="kategori">
+        <option value="">Semua Kategori</option>
+        {% for kat in daftar_kategori %}
+            <option value="{{ kat.id }}" {% if id_kategori == kat.id|stringformat:"s" %}selected{% endif %}>{{ kat.nama }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit">Cari</button>
+</form>
+<ul>
+    {% for item in daftar_barang %}
+        <li><a href="{% url 'detail_barang' item.pk %}">{{ item.kode_aset }} - {{ item.nama }}</a> ({{ item.kategori.nama }}) | Stok: {{ item.stok_tersedia }}</li>
+    {% empty %}
+        <li>Belum ada data barang. Tambahkan dulu lewat Panel Admin.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

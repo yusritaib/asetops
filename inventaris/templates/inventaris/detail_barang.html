@@ -1,0 +1,18 @@
+{% extends "inventaris/base.html" %}
+{% block title %}{{ barang.nama }} - AsetOps{% endblock %}
+{% block content %}
+<h1>{{ barang.kode_aset }} - {{ barang.nama }}</h1>
+<p>Kategori: {{ barang.kategori.nama }}</p>
+<p>Stok tersedia: {{ barang.stok_tersedia }}</p>
+<p>Kondisi: {{ barang.get_kondisi_display }}</p>
+
+<h2>Riwayat Peminjaman</h2>
+<ul>
+    {% for pinjam in riwayat %}
+        <li>{{ pinjam.peminjam }} | Jumlah: {{ pinjam.jumlah }} | Status: {{ pinjam.get_status_display }}</li>
+    {% empty %}
+        <li>Belum ada riwayat peminjaman untuk barang ini.</li>
+    {% endfor %}
+</ul>
+<p><a href="{% url 'daftar_barang' %}">Kembali ke Daftar Barang</a></p>
+{% endblock %}
