@@ -1,0 +1,29 @@
+{% extends "inventaris/base.html" %}
+{% block title %}Tiket Masalah - AsetOps{% endblock %}
+{% block content %}
+<h1>Laporan Kerusakan Aset</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Kirim Laporan</button>
+</form>
+
+<h2>Daftar Tiket Masuk</h2>
+<ul>
+    {% for tiket in daftar_tiket %}
+        <li>
+            #{{ tiket.id }} - {{ tiket.barang.nama }} ({{ tiket.get_prioritas_display }}) |
+            Pelapor: {{ tiket.pelapor }} | Status: {% if tiket.selesai %}Selesai{% else %}Terbuka{% endif %}
+            {% if user.is_staff and not tiket.selesai %}
+                <form method="post" action="{% url 'selesaikan_tiket' tiket.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Tandai Selesai</button>
+                </form>
+            {% endif %}
+            <br>{{ tiket.deskripsi }}
+        </li>
+    {% empty %}
+        <li>Belum ada laporan kerusakan.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

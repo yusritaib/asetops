@@ -95,3 +95,27 @@ def api_daftar_barang(request):
     ]
     return JsonResponse({"jumlah": len(data), "barang": data})
 
+
+@staff_member_required(login_url="/admin/login/")
+def kembalikan_pinjam(request, pk):
+    if request.method != "POST":
+        return redirect("daftar_barang")
+    with transaction.atomic():
+        pinjam = get_object_or_404(Peminjaman.objects.select_for_update(), pk=pk)
+        barang = Barang.objects.select_for_update().get(pk=pinjam.barang_id)
+        if pinjam.status == "dipinjam":
+            barang.stok_tersedia += pinjam.jumlah
+            barang.save()
+            pinjam.status = "kembali"
+            pinjam.save()
+    return redirect("detail_barang", pk=barang.pk)
+
+@staff_member_required(login_url="/admin/login/")
+def selesaikan_tiket(request, pk):
+    if request.method != "POST":
+        return redirect("daftar_tiket")
+    tiket = get_object_or_404(TiketMasalah, pk=pk)
+    tiket.selesai = True
+    tiket.save()
+    return redirect("daftar_tiket")
+
